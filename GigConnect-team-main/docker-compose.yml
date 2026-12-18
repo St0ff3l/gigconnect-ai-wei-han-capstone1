@@ -1,0 +1,80 @@
+# Local services for development. Works the same on Windows (Docker Desktop with WSL 2) and macOS.
+# Start: docker compose up -d     Stop: docker compose down     Reset data: docker compose down -v
+# Every port is bound to 127.0.0.1: the passwords below are public, so the services must not be
+# reachable from other computers on the same network (for example campus Wi-Fi).
+name: gigconnect
+
+services:
+  db:
+    # PostgreSQL 16 + PostGIS 3.5 (ADR-04). Multi-arch build (amd64 and arm64), so it runs natively
+    # on Apple Silicon and on Windows PCs; the official postgis/postgis image is amd64 only.
+    image: imresamu/postgis:16-3.5-bookworm
+    environment:
+      POSTGRES_USER: gigconnect
+      POSTGRES_PASSWORD: gigconnect
+      # The image adds extra PostGIS extensions to POSTGRES_DB, so it keeps its default database;
+      # Prisma creates the gigconnect database and enables only postgis through the migrations.
+      POSTGRES_DB: postgres
+    ports:
+      # Host port 5433, so it does not clash with a PostgreSQL already installed on the computer.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gigconnect -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    # Cache, rate limits and BullMQ timers (ADR-06): AOF persistence and noeviction, as BullMQ requires.
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      # Host port 6380, so it does not clash with a Redis already installed on the computer.
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    # Catches outgoing email in development. Inbox: http://localhost:8025
+    image: axllent/mailpit:v1.33.1
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+
+  storage:
+    # S3-compatible private bucket for ID photos and other uploads (ADR-08). MinIO, from
+    # Chainguard's build: MinIO no longer publishes minio/minio on Docker Hub.
+    # Console: http://localhost:9003 (user gigconnect, password gigconnect-dev-secret)
+    image: cgr.dev/chainguard/minio:latest
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: gigconnect
+      MINIO_ROOT_PASSWORD: gigconnect-dev-secret
+    ports:
+      # Host ports 9002 and 9003: 9000 and 9001 are often taken by other tools.
+      - "127.0.0.1:9002:9000"
+      - "127.0.0.1:9003:9001"
+    volumes:
+      - storage-data:/data
+
+  storage-init:
+    # Creates the bucket once the store is up, then exits.
+    image: cgr.dev/chainguard/minio-client:latest
+    depends_on:
+      - storage
+    environment:
+      MC_HOST_local: http://gigconnect:gigconnect-dev-secret@storage:9000
+    command: ["mb", "--ignore-existing", "local/gigconnect-private"]
+    restart: on-failure
+
+volumes:
+  db-data:
+  redis-data:
+  storage-data:

@@ -1,0 +1,151 @@
+// M1 Identity & Profile (register §3). DRAFT for review against the ERD in
+// Abdullah's Chapter 4 (D-05); names follow the register.
+
+enum AccountType {
+  LOCAL_STUDENT
+  INTERNATIONAL_STUDENT
+  INDIVIDUAL_POSTER
+  BUSINESS_POSTER
+
+  @@schema("identity")
+}
+
+/// USER for students and posters. ADMIN and SUPER_ADMIN are created by seed or by the
+/// super admin, never by sign-up (docs/admin-scope.md).
+enum UserRole {
+  USER
+  ADMIN
+  SUPER_ADMIN
+
+  @@schema("identity")
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+
+  @@schema("identity")
+}
+
+enum ConsentPurpose {
+  TERMS_AND_PRIVACY
+  /// Explicit consent to compare the selfie with the ID photo (PDPA sensitive data, OI-03).
+  BIOMETRIC_VERIFICATION
+
+  @@schema("identity")
+}
+
+model University {
+  id                       String           @id @default(uuid()) @db.Uuid
+  name                     String           @unique
+  /// Email domains; a student email matches a domain or any subdomain of it.
+  emailDomains             String[]         @map("email_domains")
+  /// Where the one-time compliance link is sent (FR-05). Null: an Admin confirms instead.
+  internationalOfficeEmail String?          @map("international_office_email")
+  createdAt                DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  students                 StudentProfile[]
+
+  @@map("universities")
+  @@schema("identity")
+}
+
+model User {
+  id                String             @id @default(uuid()) @db.Uuid
+  /// Stored lower-case.
+  email             String             @unique
+  passwordHash      String             @map("password_hash")
+  fullName          String             @map("full_name")
+  /// E.164, e.g. +60123456789.
+  phone             String
+  accountType       AccountType        @map("account_type")
+  role              UserRole           @default(USER)
+  status            UserStatus         @default(ACTIVE)
+  /// Set when the IDENTITY check is approved: the name was matched against the ID, so it can
+  /// no longer be edited (FR-06).
+  fullNameLockedAt  DateTime?          @map("full_name_locked_at") @db.Timestamptz(6)
+  /// Profile photo: key in the private bucket (ADR-08), or null.
+  photoKey          String?            @map("photo_key")
+  /// Set when a student confirms the university email by OTP (FR-02). Posters: null.
+  emailVerifiedAt   DateTime?          @map("email_verified_at") @db.Timestamptz(6)
+  /// Raised to sign the user out on every device (password reset, refresh-token reuse).
+  sessionVersion    Int                @default(0) @map("session_version")
+  createdAt         DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  studentProfile    StudentProfile?
+  posterProfile     PosterProfile?
+  consents          ConsentRecord[]
+  // Foreign keys only. Other modules' code never reads these through User (register §3).
+  verificationCases VerificationCase[]
+  documents         Document[]
+  jobs              Job[]
+
+  @@map("users")
+  @@schema("identity")
+}
+
+model StudentProfile {
+  userId       String         @id @map("user_id") @db.Uuid
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  universityId String         @map("university_id") @db.Uuid
+  university   University     @relation(fields: [universityId], references: [id])
+  /// "About me", up to 300 characters (FR-06).
+  about        String?
+  skills       StudentSkill[]
+
+  @@map("student_profiles")
+  @@schema("identity")
+}
+
+model PosterProfile {
+  userId       String  @id @map("user_id") @db.Uuid
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  businessName String? @map("business_name")
+  /// About the poster or the business, up to 500 characters (FR-06).
+  about        String?
+  /// The poster's usual work address, offered as "Use my address" when posting a job (screen 22).
+  addressName  String? @map("address_name")
+  /// The district of that address, copied to a job posted from it (browse-jobs minutes D2).
+  addressArea  String? @map("address_area")
+  latitude     Float?
+  longitude    Float?
+
+  @@map("poster_profiles")
+  @@schema("identity")
+}
+
+/// PDPA consent (FR-01, NFR-06): one row each time a user agrees to a policy version.
+model ConsentRecord {
+  id            String         @id @default(uuid()) @db.Uuid
+  userId        String         @map("user_id") @db.Uuid
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose       ConsentPurpose
+  policyVersion String         @map("policy_version")
+  givenAt       DateTime       @default(now()) @map("given_at") @db.Timestamptz(6)
+
+  @@index([userId])
+  @@map("consent_records")
+  @@schema("identity")
+}
+
+/// The fixed list students pick skills from (FR-06; leader decision D9, 16 Nov 2026), so the
+/// rule-based "Top matches" (FR-08) compares like with like.
+model Skill {
+  id        String         @id @default(uuid()) @db.Uuid
+  name      String         @unique
+  sortOrder Int            @map("sort_order")
+  students  StudentSkill[]
+
+  @@map("skills")
+  @@schema("identity")
+}
+
+model StudentSkill {
+  studentId String         @map("student_id") @db.Uuid
+  student   StudentProfile @relation(fields: [studentId], references: [userId], onDelete: Cascade)
+  skillId   String         @map("skill_id") @db.Uuid
+  skill     Skill          @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([studentId, skillId])
+  @@map("student_skills")
+  @@schema("identity")
+}

@@ -1,0 +1,2863 @@
+{
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The API, PostgreSQL and PostGIS are reachable."
+          },
+          "503": {
+            "description": "The database or PostGIS is not reachable."
+          }
+        },
+        "tags": [
+          "platform"
+        ]
+      }
+    },
+    "/v1/places": {
+      "get": {
+        "operationId": "searchPlaces",
+        "parameters": [
+          {
+            "name": "search",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "minLength": 3,
+              "maxLength": 120,
+              "example": "Kopi Corner SS15",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlaceDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "places"
+        ]
+      }
+    },
+    "/v1/auth/sign-up/student": {
+      "post": {
+        "operationId": "signUpStudent",
+        "parameters": [
+          {
+            "name": "X-Client",
+            "in": "header",
+            "description": "\"web\" for the browser app",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentSignUpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/auth/sign-up/poster": {
+      "post": {
+        "operationId": "signUpPoster",
+        "parameters": [
+          {
+            "name": "X-Client",
+            "in": "header",
+            "description": "\"web\" for the browser app",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PosterSignUpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/auth/log-in": {
+      "post": {
+        "operationId": "logIn",
+        "parameters": [
+          {
+            "name": "X-Client",
+            "in": "header",
+            "description": "\"web\" for the browser app",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogInDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/auth/refresh": {
+      "post": {
+        "operationId": "refresh",
+        "parameters": [
+          {
+            "name": "X-Client",
+            "in": "header",
+            "description": "\"web\" for the browser app",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthSessionDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/auth/log-out": {
+      "post": {
+        "operationId": "logOut",
+        "parameters": [
+          {
+            "name": "X-Client",
+            "in": "header",
+            "description": "\"web\" for the browser app",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/auth/me": {
+      "get": {
+        "operationId": "me",
+        "parameters": [
+          {
+            "name": "X-Client",
+            "in": "header",
+            "description": "\"web\" for the browser app",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/auth/email/verify": {
+      "post": {
+        "operationId": "verifyEmail",
+        "parameters": [
+          {
+            "name": "X-Client",
+            "in": "header",
+            "description": "\"web\" for the browser app",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyCodeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/auth/email/resend": {
+      "post": {
+        "operationId": "resendEmailCode",
+        "parameters": [
+          {
+            "name": "X-Client",
+            "in": "header",
+            "description": "\"web\" for the browser app",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/auth/password/forgot": {
+      "post": {
+        "operationId": "forgotPassword",
+        "parameters": [
+          {
+            "name": "X-Client",
+            "in": "header",
+            "description": "\"web\" for the browser app",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Always 202, whether or not the email has an account"
+          }
+        },
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/auth/password/reset": {
+      "post": {
+        "operationId": "resetPassword",
+        "parameters": [
+          {
+            "name": "X-Client",
+            "in": "header",
+            "description": "\"web\" for the browser app",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/universities": {
+      "get": {
+        "operationId": "list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UniversityDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "identity"
+        ]
+      }
+    },
+    "/v1/skills": {
+      "get": {
+        "operationId": "listSkills",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SkillDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/v1/profile": {
+      "get": {
+        "operationId": "getProfile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "profile"
+        ]
+      },
+      "patch": {
+        "operationId": "updateProfile",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProfileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/v1/profile/photo/upload": {
+      "post": {
+        "operationId": "createPhotoUpload",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePhotoUploadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoUploadDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/v1/profile/photo": {
+      "put": {
+        "operationId": "setPhoto",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPhotoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "profile"
+        ]
+      },
+      "delete": {
+        "operationId": "removePhoto",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/v1/profile/assistant": {
+      "post": {
+        "operationId": "askProfileAssistant",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileAssistantRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileAssistantReplyDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "profile"
+        ]
+      }
+    },
+    "/v1/verification": {
+      "get": {
+        "operationId": "getVerification",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationSummaryDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "verification"
+        ]
+      }
+    },
+    "/v1/verification/documents": {
+      "post": {
+        "operationId": "createDocumentUpload",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDocumentUploadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentUploadDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "verification"
+        ]
+      }
+    },
+    "/v1/verification/submit": {
+      "post": {
+        "operationId": "submitVerification",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitVerificationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationSummaryDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "verification"
+        ]
+      }
+    },
+    "/v1/verification/ssm": {
+      "post": {
+        "operationId": "submitSsm",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitSsmDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationSummaryDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "verification"
+        ]
+      }
+    },
+    "/v1/verification/human-review": {
+      "post": {
+        "operationId": "requestHumanReview",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequestHumanReviewDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationSummaryDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "verification"
+        ]
+      }
+    },
+    "/v1/verification/compliance/look-up": {
+      "post": {
+        "operationId": "lookUpCompliance",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComplianceTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComplianceRequestDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "verification"
+        ]
+      }
+    },
+    "/v1/verification/compliance/decide": {
+      "post": {
+        "operationId": "decideCompliance",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecideComplianceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "verification"
+        ]
+      }
+    },
+    "/v1/jobs/browse": {
+      "get": {
+        "operationId": "browseJobs",
+        "parameters": [
+          {
+            "name": "latitude",
+            "required": true,
+            "in": "query",
+            "description": "The student's position, from the phone or an area search",
+            "schema": {
+              "example": 3.0757,
+              "type": "number"
+            }
+          },
+          {
+            "name": "longitude",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": 101.5864,
+              "type": "number"
+            }
+          },
+          {
+            "name": "radiusKm",
+            "required": false,
+            "in": "query",
+            "description": "Distance filter in km",
+            "schema": {
+              "default": 10,
+              "type": "number",
+              "enum": [
+                1,
+                3,
+                5,
+                10,
+                25
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/JobCategory"
+            }
+          },
+          {
+            "name": "minPayRateSen",
+            "required": false,
+            "in": "query",
+            "description": "Pay per hour at least this, in sen",
+            "schema": {
+              "minimum": 0,
+              "maximum": 20000,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "startsFrom",
+            "required": false,
+            "in": "query",
+            "description": "Date filter (D9): the job starts at or after this. The app works out the day in Kuala Lumpur time",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "startsBefore",
+            "required": false,
+            "in": "query",
+            "description": "Date filter (D9): the job starts before this",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Words in the job title",
+            "schema": {
+              "minLength": 2,
+              "maxLength": 60,
+              "example": "café",
+              "type": "string"
+            }
+          },
+          {
+            "name": "ssmVerifiedOnly",
+            "required": false,
+            "in": "query",
+            "description": "\"SSM verified only\" (D6)",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowseJobListDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "browse"
+        ]
+      }
+    },
+    "/v1/jobs/browse/{id}": {
+      "get": {
+        "operationId": "browseJob",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "latitude",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": 3.0757,
+              "type": "number"
+            }
+          },
+          {
+            "name": "longitude",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": 101.5864,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrowseJobDetailDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "browse"
+        ]
+      }
+    },
+    "/v1/jobs/mine": {
+      "get": {
+        "operationId": "listMyJobs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/JobDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/v1/jobs/mine/{id}": {
+      "get": {
+        "operationId": "getMyJob",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/v1/jobs": {
+      "post": {
+        "operationId": "createJob",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/v1/jobs/{id}": {
+      "put": {
+        "operationId": "updateJob",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JobInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "jobs"
+        ]
+      },
+      "delete": {
+        "operationId": "deleteDraftJob",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/v1/jobs/{id}/publish": {
+      "post": {
+        "operationId": "publishJob",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "jobs"
+        ]
+      }
+    },
+    "/v1/jobs/{id}/cancel": {
+      "post": {
+        "operationId": "cancelJob",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "jobs"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "GigConnect API",
+    "description": "",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "PlaceDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Kopi Corner, Jalan SS 15/4, Subang Jaya, Selangor"
+          },
+          "latitude": {
+            "type": "number",
+            "example": 3.0757
+          },
+          "longitude": {
+            "type": "number",
+            "example": 101.5864
+          },
+          "area": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "SS15, Subang Jaya",
+            "description": "The district, shown to students before acceptance"
+          }
+        },
+        "required": [
+          "name",
+          "latitude",
+          "longitude",
+          "area"
+        ]
+      },
+      "StudentSignUpDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "example": "Aisyah Rahman"
+          },
+          "email": {
+            "type": "string",
+            "example": "aisyah.rahman@sd.taylors.edu.my"
+          },
+          "phone": {
+            "type": "string",
+            "example": "+60 12 345 6789",
+            "description": "Stored as E.164"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "example": "correct-horse-battery"
+          },
+          "acceptedTerms": {
+            "type": "boolean",
+            "description": "Must be true: \"I agree to the terms and privacy policy\" (FR-01)"
+          },
+          "universityId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "isInternational": {
+            "type": "boolean",
+            "description": "\"I'm an international student.\" (decides the compliance step, FR-05)"
+          }
+        },
+        "required": [
+          "fullName",
+          "email",
+          "phone",
+          "password",
+          "acceptedTerms",
+          "universityId",
+          "isInternational"
+        ]
+      },
+      "AccountType": {
+        "type": "string",
+        "enum": [
+          "LOCAL_STUDENT",
+          "INTERNATIONAL_STUDENT",
+          "INDIVIDUAL_POSTER",
+          "BUSINESS_POSTER"
+        ]
+      },
+      "UserRole": {
+        "type": "string",
+        "enum": [
+          "USER",
+          "ADMIN",
+          "SUPER_ADMIN"
+        ]
+      },
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "accountType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountType"
+              }
+            ]
+          },
+          "role": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserRole"
+              }
+            ]
+          },
+          "needsEmailVerification": {
+            "type": "boolean",
+            "description": "True for a student who has not confirmed the university email yet (FR-02)"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "fullName",
+          "accountType",
+          "role",
+          "needsEmailVerification"
+        ]
+      },
+      "AuthSessionDto": {
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "accessTokenExpiresIn": {
+            "type": "number",
+            "example": 900,
+            "description": "Seconds"
+          },
+          "refreshToken": {
+            "type": "string",
+            "description": "Mobile only. On web it is set as an httpOnly cookie."
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserDto"
+          }
+        },
+        "required": [
+          "accessToken",
+          "accessTokenExpiresIn",
+          "user"
+        ]
+      },
+      "PosterSignUpDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "example": "Aisyah Rahman"
+          },
+          "email": {
+            "type": "string",
+            "example": "aisyah.rahman@sd.taylors.edu.my"
+          },
+          "phone": {
+            "type": "string",
+            "example": "+60 12 345 6789",
+            "description": "Stored as E.164"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "example": "correct-horse-battery"
+          },
+          "acceptedTerms": {
+            "type": "boolean",
+            "description": "Must be true: \"I agree to the terms and privacy policy\" (FR-01)"
+          },
+          "businessName": {
+            "type": "string",
+            "example": "Kopi Corner",
+            "description": "Present = business poster"
+          }
+        },
+        "required": [
+          "fullName",
+          "email",
+          "phone",
+          "password",
+          "acceptedTerms"
+        ]
+      },
+      "LogInDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "aisyah.rahman@sd.taylors.edu.my"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "RefreshDto": {
+        "type": "object",
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "description": "Mobile only. The web app sends the httpOnly cookie instead."
+          }
+        }
+      },
+      "VerifyCodeDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "482913"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "ForgotPasswordDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "ResetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "example": "482913"
+          },
+          "newPassword": {
+            "type": "string",
+            "minLength": 8
+          }
+        },
+        "required": [
+          "email",
+          "code",
+          "newPassword"
+        ]
+      },
+      "UniversityDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Taylor's University"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "SkillDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Barista"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "ProfileDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "fullNameLocked": {
+            "type": "boolean",
+            "description": "True once the name was matched against an ID; it can no longer be edited"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "example": "+60123456789"
+          },
+          "accountType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountType"
+              }
+            ]
+          },
+          "photoUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Pre-signed link to the photo, valid 5 minutes"
+          },
+          "universityName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Students only"
+          },
+          "skills": {
+            "description": "Students only; empty for posters",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillDto"
+            }
+          },
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "businessName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Posters only"
+          },
+          "addressName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Posters only: the usual work address (\"Use my address\")"
+          },
+          "addressArea": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Posters only: the district of that address"
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "assistantAvailable": {
+            "type": "boolean",
+            "description": "True when the AI profile chat can be used (students, and the service is configured)"
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "fullNameLocked",
+          "email",
+          "phone",
+          "accountType",
+          "skills",
+          "assistantAvailable"
+        ]
+      },
+      "AddressDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Kopi Corner, Jalan SS 15/4, Subang Jaya, Selangor",
+            "maxLength": 200
+          },
+          "latitude": {
+            "type": "number",
+            "example": 3.0757
+          },
+          "longitude": {
+            "type": "number",
+            "example": 101.5864
+          },
+          "area": {
+            "type": "string",
+            "example": "SS15, Subang Jaya",
+            "maxLength": 80,
+            "description": "The district, from the address search"
+          }
+        },
+        "required": [
+          "name",
+          "latitude",
+          "longitude"
+        ]
+      },
+      "UpdateProfileDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "example": "Aisyah Rahman"
+          },
+          "phone": {
+            "type": "string",
+            "example": "+60 12 345 6789",
+            "description": "Stored as E.164"
+          },
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Up to 300 characters for students, 500 for posters. Null or an empty string clears it"
+          },
+          "skillIds": {
+            "description": "Students only: replaces the skills (up to 10)",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "businessName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Posters only. A name makes the account a business poster; null or an empty string makes it an individual poster"
+          },
+          "address": {
+            "description": "Posters only. An empty name clears the address",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AddressDto"
+              }
+            ]
+          }
+        }
+      },
+      "PhotoContentType": {
+        "type": "string",
+        "enum": [
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "CreatePhotoUploadDto": {
+        "type": "object",
+        "properties": {
+          "contentType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PhotoContentType"
+              }
+            ]
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5242880,
+            "description": "Exact size in bytes (up to 5 MB)"
+          }
+        },
+        "required": [
+          "contentType",
+          "sizeBytes"
+        ]
+      },
+      "PhotoUploadDto": {
+        "type": "object",
+        "properties": {
+          "photoId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "uploadUrl": {
+            "type": "string",
+            "description": "PUT the photo here, with exactly `headers`. Expires in 5 minutes."
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "photoId",
+          "uploadUrl",
+          "headers",
+          "expiresAt"
+        ]
+      },
+      "SetPhotoDto": {
+        "type": "object",
+        "properties": {
+          "photoId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "From the upload step, after the PUT succeeded"
+          }
+        },
+        "required": [
+          "photoId"
+        ]
+      },
+      "AssistantRole": {
+        "type": "string",
+        "enum": [
+          "user",
+          "assistant"
+        ]
+      },
+      "AssistantMessageDto": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AssistantRole"
+              }
+            ]
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ]
+      },
+      "ProfileAssistantRequestDto": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "description": "The whole conversation so far, oldest first, ending with the student's new message",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssistantMessageDto"
+            }
+          }
+        },
+        "required": [
+          "messages"
+        ]
+      },
+      "ProfileProposalDto": {
+        "type": "object",
+        "properties": {
+          "skills": {
+            "description": "From the fixed list only",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkillDto"
+            }
+          },
+          "about": {
+            "type": "string",
+            "description": "A draft \"About me\", up to 300 characters"
+          }
+        },
+        "required": [
+          "skills",
+          "about"
+        ]
+      },
+      "ProfileAssistantReplyDto": {
+        "type": "object",
+        "properties": {
+          "reply": {
+            "type": "string"
+          },
+          "proposal": {
+            "description": "Set when the assistant has enough to suggest a profile. Nothing is saved until the student accepts it.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProfileProposalDto"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "reply"
+        ]
+      },
+      "VerificationType": {
+        "type": "string",
+        "enum": [
+          "STUDENT_ID",
+          "IDENTITY",
+          "SSM",
+          "INTL_COMPLIANCE"
+        ]
+      },
+      "VerificationItemStatus": {
+        "type": "string",
+        "enum": [
+          "NOT_STARTED",
+          "PENDING",
+          "IN_REVIEW",
+          "APPROVED",
+          "REJECTED",
+          "EXPIRED"
+        ]
+      },
+      "VerificationReviewer": {
+        "type": "string",
+        "enum": [
+          "PROVIDER",
+          "UNIVERSITY",
+          "ADMIN"
+        ],
+        "description": "Who an open case is waiting for"
+      },
+      "VerificationCheckName": {
+        "type": "string",
+        "enum": [
+          "PHOTO_CLEAR",
+          "NAME_MATCHES",
+          "ID_CURRENT",
+          "FACE_MATCHES"
+        ]
+      },
+      "VerificationCheckResult": {
+        "type": "string",
+        "enum": [
+          "PASSED",
+          "FAILED",
+          "NOT_CHECKED"
+        ]
+      },
+      "VerificationCheckDto": {
+        "type": "object",
+        "properties": {
+          "check": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VerificationCheckName"
+              }
+            ]
+          },
+          "result": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VerificationCheckResult"
+              }
+            ]
+          }
+        },
+        "required": [
+          "check",
+          "result"
+        ]
+      },
+      "VerificationItemDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VerificationType"
+              }
+            ]
+          },
+          "isRequired": {
+            "type": "boolean",
+            "description": "False for SSM, which only adds the \"SSM verified\" badge"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VerificationItemStatus"
+              }
+            ]
+          },
+          "waitingOn": {
+            "description": "Who an open case is waiting for",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VerificationReviewer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last try was rejected"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VerificationCheckDto"
+            }
+          },
+          "attemptsLeft": {
+            "type": "integer",
+            "description": "Automatic tries left (3 to start with)"
+          },
+          "canRequestHumanReview": {
+            "type": "boolean",
+            "description": "True when the tries are used up and no human review was asked for yet"
+          },
+          "validUntil": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "type",
+          "isRequired",
+          "status",
+          "checks",
+          "attemptsLeft",
+          "canRequestHumanReview"
+        ]
+      },
+      "VerificationSummaryDto": {
+        "type": "object",
+        "properties": {
+          "verified": {
+            "type": "boolean",
+            "description": "Students: may apply (BR-01). Posters: may publish (BR-02)."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VerificationItemDto"
+            }
+          }
+        },
+        "required": [
+          "verified",
+          "items"
+        ]
+      },
+      "DocumentKind": {
+        "type": "string",
+        "enum": [
+          "STUDENT_ID_CARD",
+          "ID_CARD",
+          "SELFIE",
+          "SSM_CERTIFICATE"
+        ]
+      },
+      "DocumentContentType": {
+        "type": "string",
+        "enum": [
+          "image/jpeg",
+          "image/png",
+          "application/pdf"
+        ],
+        "description": "JPEG or PNG; an SSM certificate may also be a PDF"
+      },
+      "CreateDocumentUploadDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DocumentKind"
+              }
+            ]
+          },
+          "contentType": {
+            "description": "JPEG or PNG; an SSM certificate may also be a PDF",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DocumentContentType"
+              }
+            ]
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10485760,
+            "description": "Exact size of the file in bytes (up to 10 MB)"
+          },
+          "fileName": {
+            "type": "string",
+            "example": "student-card.jpg"
+          }
+        },
+        "required": [
+          "kind",
+          "contentType",
+          "sizeBytes"
+        ]
+      },
+      "DocumentUploadDto": {
+        "type": "object",
+        "properties": {
+          "documentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "uploadUrl": {
+            "type": "string",
+            "description": "PUT the file here, with exactly `headers`. Expires in 5 minutes (NFR-06)."
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "documentId",
+          "uploadUrl",
+          "headers",
+          "expiresAt"
+        ]
+      },
+      "SubmitVerificationDto": {
+        "type": "object",
+        "properties": {
+          "idDocumentId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The student ID card (students) or the ID card (posters)"
+          },
+          "selfieDocumentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "biometricConsent": {
+            "type": "boolean",
+            "description": "Must be true: explicit consent to compare the selfie with the ID photo (NFR-06)"
+          }
+        },
+        "required": [
+          "idDocumentId",
+          "selfieDocumentId",
+          "biometricConsent"
+        ]
+      },
+      "SubmitSsmDto": {
+        "type": "object",
+        "properties": {
+          "ssmNumber": {
+            "type": "string",
+            "example": "202301012345",
+            "description": "12 digits"
+          },
+          "certificateDocumentId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "ssmNumber",
+          "certificateDocumentId"
+        ]
+      },
+      "RequestHumanReviewDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VerificationType"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ComplianceTokenDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "The token from the emailed link"
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "ComplianceRequestDto": {
+        "type": "object",
+        "properties": {
+          "studentName": {
+            "type": "string"
+          },
+          "studentEmail": {
+            "type": "string"
+          },
+          "universityName": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "studentName",
+          "studentEmail",
+          "universityName",
+          "expiresAt"
+        ]
+      },
+      "ComplianceDecision": {
+        "type": "string",
+        "enum": [
+          "CONFIRM",
+          "CANNOT_CONFIRM"
+        ]
+      },
+      "DecideComplianceDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "The token from the emailed link"
+          },
+          "decision": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ComplianceDecision"
+              }
+            ]
+          }
+        },
+        "required": [
+          "token",
+          "decision"
+        ]
+      },
+      "JobCategory": {
+        "type": "string",
+        "enum": [
+          "FOOD_AND_RETAIL",
+          "EVENTS",
+          "TUTORING",
+          "OTHER"
+        ]
+      },
+      "JobType": {
+        "type": "string",
+        "enum": [
+          "SHORT_TERM",
+          "LONG_TERM"
+        ]
+      },
+      "BrowseJobSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobType"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobCategory"
+              }
+            ]
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "area": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "SS15, Subang Jaya",
+            "description": "The district. Null for jobs posted before it was recorded"
+          },
+          "businessName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A business poster's business name; null for an individual poster"
+          },
+          "ssmVerified": {
+            "type": "boolean",
+            "description": "The \"SSM verified\" badge"
+          },
+          "distanceKm": {
+            "type": "number",
+            "example": 2.1,
+            "description": "To the approximate point, rounded to 0.1 km"
+          },
+          "approxLatitude": {
+            "type": "number",
+            "description": "Approximate map point, 200 to 500 m from the place (D2)"
+          },
+          "approxLongitude": {
+            "type": "number"
+          },
+          "payRateSen": {
+            "type": "integer"
+          },
+          "paidMinutes": {
+            "type": "integer"
+          },
+          "totalPerWorkerSen": {
+            "type": "integer",
+            "description": "What one worker receives, in sen"
+          },
+          "spotsTotal": {
+            "type": "integer"
+          },
+          "spotsLeft": {
+            "type": "integer",
+            "description": "Spots not yet taken. Equal to spotsTotal until accepting exists (FR-12)"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "category",
+          "startsAt",
+          "endsAt",
+          "ssmVerified",
+          "distanceKm",
+          "approxLatitude",
+          "approxLongitude",
+          "payRateSen",
+          "paidMinutes",
+          "totalPerWorkerSen",
+          "spotsTotal",
+          "spotsLeft"
+        ]
+      },
+      "BrowseJobListDto": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "All jobs that match, for \"Show 14 jobs\""
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrowseJobSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "jobs"
+        ]
+      },
+      "ApplyBlock": {
+        "type": "string",
+        "enum": [
+          "VERIFICATION_REQUIRED"
+        ]
+      },
+      "BrowseJobDetailDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobType"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobCategory"
+              }
+            ]
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "area": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "SS15, Subang Jaya",
+            "description": "The district. Null for jobs posted before it was recorded"
+          },
+          "businessName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A business poster's business name; null for an individual poster"
+          },
+          "ssmVerified": {
+            "type": "boolean",
+            "description": "The \"SSM verified\" badge"
+          },
+          "distanceKm": {
+            "type": "number",
+            "example": 2.1,
+            "description": "To the approximate point, rounded to 0.1 km"
+          },
+          "approxLatitude": {
+            "type": "number",
+            "description": "Approximate map point, 200 to 500 m from the place (D2)"
+          },
+          "approxLongitude": {
+            "type": "number"
+          },
+          "payRateSen": {
+            "type": "integer"
+          },
+          "paidMinutes": {
+            "type": "integer"
+          },
+          "totalPerWorkerSen": {
+            "type": "integer",
+            "description": "What one worker receives, in sen"
+          },
+          "spotsTotal": {
+            "type": "integer"
+          },
+          "spotsLeft": {
+            "type": "integer",
+            "description": "Spots not yet taken. Equal to spotsTotal until accepting exists (FR-12)"
+          },
+          "description": {
+            "type": "string"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "posterVerified": {
+            "type": "boolean",
+            "description": "The poster passed the identity check (BR-02)"
+          },
+          "canApply": {
+            "type": "boolean",
+            "description": "False until the student is verified (BR-01, D1)"
+          },
+          "applyBlockedBy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ApplyBlock"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "category",
+          "startsAt",
+          "endsAt",
+          "ssmVerified",
+          "distanceKm",
+          "approxLatitude",
+          "approxLongitude",
+          "payRateSen",
+          "paidMinutes",
+          "totalPerWorkerSen",
+          "spotsTotal",
+          "spotsLeft",
+          "description",
+          "requirements",
+          "posterVerified",
+          "canApply"
+        ]
+      },
+      "JobStatus": {
+        "type": "string",
+        "enum": [
+          "DRAFT",
+          "OPEN",
+          "FILLED",
+          "IN_PROGRESS",
+          "COMPLETED",
+          "CANCELLED",
+          "EXPIRED",
+          "SUSPENDED"
+        ]
+      },
+      "JobDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobStatus"
+              }
+            ]
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobType"
+              }
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobCategory"
+              }
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "locationName": {
+            "type": "string"
+          },
+          "area": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "spotsTotal": {
+            "type": "integer"
+          },
+          "payRateSen": {
+            "type": "integer"
+          },
+          "paidMinutes": {
+            "type": "integer"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "totalPerWorkerSen": {
+            "type": "integer",
+            "description": "What one worker receives, in sen"
+          },
+          "platformFeeSen": {
+            "type": "integer",
+            "description": "BR-05: 10% of the pay, in sen"
+          },
+          "posterPaysPerWorkerSen": {
+            "type": "integer",
+            "description": "What the poster pays when accepting one worker, in sen"
+          },
+          "canEdit": {
+            "type": "boolean",
+            "description": "True for a draft, and for an open job with no applications yet"
+          },
+          "canCancel": {
+            "type": "boolean",
+            "description": "True for a draft or an open job"
+          },
+          "publishedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "type",
+          "title",
+          "category",
+          "description",
+          "startsAt",
+          "endsAt",
+          "locationName",
+          "latitude",
+          "longitude",
+          "spotsTotal",
+          "payRateSen",
+          "paidMinutes",
+          "requirements",
+          "totalPerWorkerSen",
+          "platformFeeSen",
+          "posterPaysPerWorkerSen",
+          "canEdit",
+          "canCancel",
+          "createdAt"
+        ]
+      },
+      "JobInputDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "description": "Only SHORT_TERM can be posted until FR-22",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobType"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "example": "Weekend café crew",
+            "minLength": 3,
+            "maxLength": 80
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JobCategory"
+              }
+            ]
+          },
+          "description": {
+            "type": "string",
+            "example": "Weekend breakfast rush, training included.",
+            "minLength": 10,
+            "maxLength": 1000
+          },
+          "startsAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "UTC. At least 2 hours from now and at most 90 days ahead"
+          },
+          "endsAt": {
+            "format": "date-time",
+            "type": "string",
+            "description": "UTC. After the start, at most 12 hours later"
+          },
+          "locationName": {
+            "type": "string",
+            "example": "Kopi Corner, SS15 Subang",
+            "maxLength": 200
+          },
+          "area": {
+            "type": "string",
+            "example": "SS15, Subang Jaya",
+            "maxLength": 80,
+            "description": "The district from the address search; students see this before acceptance"
+          },
+          "latitude": {
+            "type": "number",
+            "example": 3.0757
+          },
+          "longitude": {
+            "type": "number",
+            "example": 101.5864
+          },
+          "spotsTotal": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "payRateSen": {
+            "type": "integer",
+            "minimum": 500,
+            "maximum": 20000,
+            "description": "Pay per hour in sen (RM16.00 = 1600)"
+          },
+          "paidMinutes": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 720,
+            "description": "Paid time per worker in minutes, in half-hour steps"
+          },
+          "requirements": {
+            "maxItems": 5,
+            "example": [
+              "BM + English",
+              "Closed-toe shoes"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "category",
+          "description",
+          "startsAt",
+          "endsAt",
+          "locationName",
+          "latitude",
+          "longitude",
+          "spotsTotal",
+          "payRateSen",
+          "paidMinutes",
+          "requirements"
+        ]
+      }
+    }
+  }
+}

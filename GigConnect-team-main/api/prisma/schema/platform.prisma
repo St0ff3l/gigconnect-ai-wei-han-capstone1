@@ -1,0 +1,30 @@
+// Shared kernel (register §3): tables every module may write through the platform services.
+
+enum AuditActor {
+  USER
+  ADMIN
+  PROVIDER
+  UNIVERSITY
+  SYSTEM
+
+  @@schema("platform")
+}
+
+/// Append-only (NFR-12): a database trigger refuses UPDATE, DELETE and TRUNCATE.
+model AuditLog {
+  id         String     @id @default(uuid()) @db.Uuid
+  actorType  AuditActor @map("actor_type")
+  /// The user or admin who acted. Null for PROVIDER, UNIVERSITY and SYSTEM.
+  actorId    String?    @map("actor_id") @db.Uuid
+  /// For example VERIFICATION_APPROVED.
+  action     String
+  targetType String     @map("target_type")
+  targetId   String     @map("target_id") @db.Uuid
+  reason     String?
+  data       Json?
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([targetType, targetId])
+  @@map("audit_logs")
+  @@schema("platform")
+}

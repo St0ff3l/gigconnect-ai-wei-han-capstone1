@@ -1,0 +1,10 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    # Generated from api/openapi.json by swagger_parser; CI checks it with --check.
+    - lib/api/generated/**

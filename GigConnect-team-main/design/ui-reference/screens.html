@@ -1,0 +1,535 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
+<style>
+/* UI reference for GigConnect screens (design/ui-rules.md). Colours, type and radii are values from
+   branding/tokens.json. Open screens.html#s14 to see one screen alone; render.sh makes the PNGs. */
+:root{--ink:#0E1116;--ink8:#1B2128;--ink7:#2A323B;--ink6:#4A535C;--ink3:#A7B0B8;--m9:#003628;--m8:#005E47;--m6:#00B386;--m5:#00D09E;--m2:#9BEBD2;--m1:#DFF7E2;--hd:#F1FFF3;--b6:#0062F0;--b1:#DCEBFF;--r6:#C8243A;--r1:#FDE3E6;--a7:#7E5200;--a1:#FFF1CC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;color:var(--ink);background:#777;width:2340px}
+body:has(.ph:target){width:390px}.grid:has(.ph:target) .ph:not(:target){display:none}
+.grid{display:grid;grid-template-columns:repeat(6,390px)}
+.ph{width:390px;height:844px;position:relative;overflow:hidden;background:var(--m5);font-size:14px;line-height:20px}
+.ph.plain{background:var(--hd)}.ph.dark{background:var(--ink);color:var(--hd)}
+.i{font-family:'Material Symbols Rounded';font-size:24px;line-height:1;font-style:normal;font-weight:400;display:inline-block;white-space:nowrap;flex:none;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.i.f{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.band{display:flex;align-items:center;gap:16px;padding:12px 24px 0;min-height:68px}
+.ib{width:44px;height:44px;border-radius:50%;background:var(--hd);display:grid;place-items:center;flex:none}
+h1{font-size:28px;line-height:34px;font-weight:700}
+.h2{font-size:22px;line-height:28px;font-weight:700}
+.t18{font-size:18px;line-height:24px;font-weight:600}
+.t16{font-size:16px;line-height:22px;font-weight:600}
+.b16{font-size:16px;line-height:24px}
+.s14{font-size:14px;line-height:20px}
+.l13{font-size:13px;line-height:18px;font-weight:500}
+.cap{font-size:12px;line-height:16px;font-weight:600}
+.price{font-size:18px;line-height:24px;font-weight:700}
+.mu{color:var(--ink6)}.ok{color:var(--m8)}.bad{color:var(--r6)}.am{color:var(--a7)}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:88px;background:var(--hd);border-radius:48px 48px 0 0;padding:24px 24px 0;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.dock{position:absolute;left:0;right:0;bottom:0;background:var(--hd);padding:12px 24px 24px;display:flex;flex-direction:column;gap:8px}
+.dock.line{border-top:1px solid var(--m1)}
+.btn{height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;line-height:20px;flex:none;padding:0 20px}
+.pri{background:var(--m5)}.sec{background:var(--ink);color:var(--hd)}.ter{background:#fff}.dis{background:var(--m2)}
+.btn.sm{height:40px;font-size:14px;padding:0 18px}
+.lnk{color:var(--b6);font-weight:600;font-size:14px;line-height:20px}
+.tb{height:40px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label,.lbl{font-size:13px;line-height:18px;font-weight:500;color:var(--ink6)}
+.in{height:56px;border-radius:16px;background:#fff;border:1px solid var(--ink3);display:flex;align-items:center;gap:10px;padding:0 16px;font-size:16px;line-height:24px}
+.in .i{color:var(--ink6);font-size:22px}
+.in.focus{border:2px solid var(--ink)}
+.ph8{color:var(--ink3)}
+.card{background:#fff;border-radius:24px;padding:16px}
+.r{display:flex;align-items:center;gap:16px}.g1{flex:1;min-width:0}
+.col{display:flex;flex-direction:column}
+.tile{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;flex:none}
+.tb1{background:var(--b1);color:var(--b6)}.tm{background:var(--m1);color:var(--m8)}.ti{background:var(--ink);color:var(--m5)}.ta{background:var(--a1);color:var(--a7)}.tr{background:var(--r1);color:var(--r6)}.th{background:var(--hd);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;border-radius:999px;padding:0 16px;background:#fff;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;line-height:18px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--hd)}.chip .i{font-size:18px}
+.chip.add{background:transparent;border:1.5px dashed var(--ink3);color:var(--ink6)}
+.st{height:28px;border-radius:999px;padding:0 10px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:16px;white-space:nowrap;flex:none}
+.st .i{font-size:16px}
+.st.open{background:var(--ink);color:var(--hd)}.st.wait{background:var(--a1);color:var(--a7)}.st.good{background:var(--m1);color:var(--m8)}.st.fail{background:var(--r1);color:var(--r6)}.st.mut{background:var(--hd);color:var(--ink6)}
+.cb{width:24px;height:24px;border-radius:8px;border:2px solid var(--ink3);background:#fff;flex:none;display:grid;place-items:center}
+.cb.on{background:var(--m6);border-color:var(--m6);color:#fff}.cb .i{font-size:18px}
+.prog{display:flex;gap:8px}.prog b{flex:1;height:4px;border-radius:2px;background:var(--m2)}.prog b.on{background:var(--m5)}
+.nav{position:absolute;left:20px;top:750px;width:350px;height:68px;border-radius:999px;background:var(--ink);box-shadow:0 8px 24px rgba(14,17,22,.28);display:flex;align-items:center;justify-content:space-around;padding:0 12px;color:var(--hd)}
+.nav .act{background:var(--m5);color:var(--ink);height:44px;border-radius:999px;padding:0 18px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.nav .plus{width:52px;height:52px;border-radius:50%;background:var(--hd);color:var(--ink);display:grid;place-items:center}
+.hr{height:1px;background:var(--m1);flex:none}
+.info{background:var(--b1);border-radius:24px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.info .i{color:var(--b6)}
+.av{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--m5);display:grid;place-items:center;font-weight:700;font-size:24px;flex:none}
+.step{display:flex;justify-content:space-between;align-items:baseline}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--m1);color:var(--m8);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.sel{border:2px solid var(--ink);padding:14px}
+.radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink3);flex:none}
+.tick{width:24px;height:24px;border-radius:50%;background:var(--m6);color:#fff;display:grid;place-items:center;flex:none}.tick .i{font-size:18px}
+.bub{max-width:270px;padding:12px 16px;border-radius:20px;font-size:14px;line-height:20px}
+.bub.me{background:var(--ink);color:var(--hd);align-self:flex-end;border-bottom-right-radius:6px}
+.bub.ai{background:#fff;border-bottom-left-radius:6px}
+.gig{position:absolute;width:342px;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bar{height:68px;padding:12px 24px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar .ib{background:#fff}.bar .mid{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}.bar .sp{width:44px;flex:none}
+.body{position:absolute;left:0;right:0;top:68px;bottom:0;padding:12px 24px 0;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+</style></head><body><div class="grid">
+
+<!-- 01 welcome -->
+<div class="ph dark" id="s01">
+  <img src="../../branding/logo/gigconnect-app-icon.svg" style="position:absolute;left:24px;top:24px;width:44px;height:44px;border:1px solid var(--ink7);border-radius:11px">
+  <div class="gig" style="left:40px;top:108px;width:310px;transform:rotate(-5deg);background:var(--ink8);color:var(--hd)">
+    <div class="r"><div class="tile" style="background:var(--ink7);color:var(--m2)"><i class="i">school</i></div><div class="g1"><div class="t16">Maths tutor</div><div class="s14" style="color:var(--ink3)">Subang Jaya</div></div><div class="price">RM25.00</div></div>
+  </div>
+  <div class="gig" style="left:28px;top:188px;width:326px;transform:rotate(3deg);background:var(--ink8);color:var(--hd)">
+    <div class="r"><div class="tile" style="background:var(--ink7);color:var(--m2)"><i class="i">celebration</i></div><div class="g1"><div class="t16">Event usher</div><div class="s14" style="color:var(--ink3)">KL Convention Centre</div></div><div class="price">RM14.00</div></div>
+  </div>
+  <div class="gig" style="left:24px;top:270px;transform:rotate(-2deg);background:#fff;color:var(--ink)">
+    <div class="r"><div class="tile tm"><i class="i">local_cafe</i></div><div class="g1"><div class="t16">Weekend café crew</div><div class="s14 mu">Sunway University</div></div><div style="text-align:right"><div class="price">RM16.00</div><div class="cap mu">per hour</div></div></div>
+    <div class="hr"></div>
+    <div class="r" style="gap:8px"><span class="st good"><i class="i f">verified</i>Verified poster</span><span class="s14 mu">Sat · 8:00am–2:00pm</span></div>
+  </div>
+  <div style="position:absolute;left:24px;right:24px;top:470px">
+    <div style="font-size:38px;line-height:44px;font-weight:700;letter-spacing:-.5px">Gigs that fit your week.</div>
+    <div class="b16" style="color:var(--ink3);margin-top:12px">Short-term and semester jobs, verified and paid in the app.</div>
+  </div>
+  <div class="dock" style="background:transparent;padding-bottom:20px">
+    <div class="btn pri" style="color:var(--ink)">Get started</div>
+    <div class="tb" style="font-size:16px;height:48px">I have an account</div>
+  </div>
+</div>
+
+<!-- 02 account type -->
+<div class="ph plain" id="s02">
+  <div class="band" style="justify-content:space-between"><div class="ib" style="background:#fff"><i class="i">arrow_back</i></div><img src="../../branding/logo/gigconnect-lockup-color.svg" style="height:22px"></div>
+  <div style="padding:20px 24px 0;display:flex;flex-direction:column;gap:16px">
+    <h1>How will you use GigConnect?</h1>
+    <div class="card r" style="align-items:flex-start;margin-top:4px">
+      <div class="tile tm"><i class="i">school</i></div>
+      <div class="g1 col" style="gap:4px"><div class="t18">University student</div><div class="s14 mu">Local or international. Find short-term and semester gigs.</div>
+        <div class="cap mu" style="margin-top:8px">You will need</div><div class="r" style="gap:6px"><span class="st mut"><i class="i">mail</i>University email</span><span class="st mut"><i class="i">badge</i>Student ID</span></div></div>
+      <div class="radio"></div>
+    </div>
+    <div class="card sel r" style="align-items:flex-start">
+      <div class="tile ti"><i class="i">storefront</i></div>
+      <div class="g1 col" style="gap:4px"><div class="t18">Job poster</div><div class="s14 mu">Hire students for your café, shop, event or home.</div>
+        <div class="cap mu" style="margin-top:8px">You will need</div><div class="r" style="gap:6px"><span class="st mut"><i class="i">badge</i>MyKad or passport</span></div></div>
+      <div class="tick"><i class="i">check</i></div>
+    </div>
+    
+  </div>
+  <div class="dock"><div class="btn pri">Continue as a job poster</div><div class="tb lnk" style="font-size:16px">Need help?</div></div>
+</div>
+
+<!-- 03 sign-up poster -->
+<div class="ph plain" id="s03">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"></div><div class="sp"></div></div>
+  <div class="body" style="gap:12px"><h1 style="margin-bottom:4px">Create your account</h1>
+    <div class="f"><label>Full name</label><div class="in">Farah Lim</div></div>
+    <div class="f"><label>Email</label><div class="in"><i class="i">mail</i>farah@example.my</div></div>
+    <div class="f"><label>Phone</label><div class="in"><span class="mu">+60</span><span style="width:1px;height:24px;background:var(--ink3)"></span>12 888 4421</div></div>
+    <div class="f"><div class="kv"><label>Business name</label><span class="cap mu">Optional</span></div><div class="in"><i class="i">storefront</i>Kopi Corner</div><div class="l13 mu" style="font-weight:400">Leave blank if you hire as a person.</div></div>
+    <div class="f"><label>Password</label><div class="in"><i class="i">lock</i><span class="g1" style="letter-spacing:2px">••••••••••••</span><i class="i">visibility</i></div><div class="r l13 ok" style="gap:6px"><i class="i f" style="font-size:16px">check_circle</i>At least 8 characters</div></div>
+    <div class="r" style="gap:12px;margin-top:2px"><div class="cb on"><i class="i">check</i></div><div class="s14">I agree to the <span class="lnk">terms</span> and <span class="lnk">privacy policy</span>.</div></div>
+  </div>
+  <div class="dock line"><div class="btn pri">Create account</div><div class="tb">Have an account?&nbsp;<span class="lnk">Log in</span></div></div>
+</div>
+
+<!-- 04 verify identity, empty -->
+<div class="ph plain" id="s04">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"></div><div class="sp"></div></div>
+  <div class="body"><h1 style="margin-bottom:-8px">Verify your identity</h1>
+    <div class="s14 mu">Two photos and you can post jobs. We delete your ID photos 30 days after the check.</div>
+    <div class="step"><span class="t16">Required</span><span class="cap mu">0 of 2 added</span></div>
+    <div class="col" style="gap:12px">
+      <div class="card r"><div class="tile tb1"><i class="i">id_card</i></div><div class="g1"><div class="t16">ID card</div><div class="s14 mu">MyKad or passport</div></div><div class="btn sec sm"><i class="i" style="font-size:18px">photo_camera</i>Add</div></div>
+      <div class="card r"><div class="tile tb1"><i class="i">face</i></div><div class="g1"><div class="t16">Selfie</div><div class="s14 mu">No hat or sunglasses</div></div><div class="btn sec sm"><i class="i" style="font-size:18px">photo_camera</i>Add</div></div>
+    </div>
+    <div class="step" style="margin-top:4px"><span class="t16">Optional</span></div>
+    <div class="card r"><div class="tile tm"><i class="i">domain_verification</i></div><div class="g1"><div class="t16">SSM verified badge</div><div class="s14 mu">For registered businesses. Add your SSM number and certificate.</div></div><i class="i mu">chevron_right</i></div>
+  </div>
+  <div class="dock line" style="gap:12px">
+    <div class="r" style="gap:12px;align-items:flex-start"><div class="cb"></div><div class="s14">I agree that GigConnect compares my selfie with the photo on my ID to verify me.</div></div>
+    <div class="btn dis">Submit for verification</div>
+  </div>
+</div>
+
+<!-- 05 verify identity, uploaded -->
+<div class="ph plain" id="s05">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"></div><div class="sp"></div></div>
+  <div class="body"><h1 style="margin-bottom:-8px">Verify your identity</h1>
+    <div class="s14 mu">Two photos and you can post jobs. We delete your ID photos 30 days after the check.</div>
+    <div class="step"><span class="t16">Required</span><span class="st good"><i class="i f">check_circle</i>2 of 2 added</span></div>
+    <div class="col" style="gap:12px">
+      <div class="card r"><div class="tile tm"><i class="i f">check_circle</i></div><div class="g1"><div class="t16">ID card</div><div class="s14 mu">Uploaded</div></div><span class="lnk">Change</span></div>
+      <div class="card r"><div class="tile tm"><i class="i f">check_circle</i></div><div class="g1"><div class="t16">Selfie</div><div class="s14 mu">Uploaded</div></div><span class="lnk">Change</span></div>
+    </div>
+    <div class="step" style="margin-top:4px"><span class="t16">Optional</span></div>
+    <div class="card r"><div class="tile tm"><i class="i">domain_verification</i></div><div class="g1"><div class="t16">SSM verified badge</div><div class="s14 mu">For registered businesses. Add your SSM number and certificate.</div></div><i class="i mu">chevron_right</i></div>
+  </div>
+  <div class="dock line" style="gap:12px">
+    <div class="r" style="gap:12px;align-items:flex-start"><div class="cb on"><i class="i">check</i></div><div class="s14">I agree that GigConnect compares my selfie with the photo on my ID to verify me.</div></div>
+    <div class="btn pri">Submit for verification</div>
+  </div>
+</div>
+
+<!-- 06 verification result -->
+<div class="ph plain" id="s06">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"></div><div class="sp"></div></div>
+  <div class="body">
+    <div class="col" style="gap:12px"><div class="tile tr"><i class="i">warning</i></div><h1>We couldn't verify your identity</h1><div class="b16 mu">Your selfie did not match the photo on your ID.</div></div>
+    <div class="card col" style="gap:12px">
+      <div class="r"><i class="i mu">image</i><div class="g1 t16">Photo is clear</div><span class="st good"><i class="i">check</i>Passed</span></div>
+      <div class="hr"></div>
+      <div class="r"><i class="i mu">face</i><div class="g1 t16">Selfie matches your ID</div><span class="st fail"><i class="i">close</i>Failed</span></div>
+    </div>
+    <div class="card col" style="gap:10px">
+      <div class="t16">For a better selfie</div>
+      <div class="r s14" style="gap:12px"><i class="i mu">light_mode</i>Face a window or a light</div>
+      <div class="r s14" style="gap:12px"><i class="i mu">eyeglasses</i>Take off your hat and sunglasses</div>
+      <div class="r s14" style="gap:12px"><i class="i mu">crop_free</i>Keep your whole face in the frame</div>
+    </div>
+    <div class="s14 mu">Your account stays unverified, so you cannot post a job yet.</div>
+  </div>
+  <div class="dock"><div class="btn pri"><i class="i">photo_camera</i>Retake selfie</div><div class="tb mu" style="font-weight:500">2 of 3 tries left</div></div>
+</div>
+
+<!-- 07 verified -->
+<div class="ph plain" id="s07">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"></div><div class="sp"></div></div>
+  <div class="body">
+    <div class="col" style="align-items:center;text-align:center;gap:8px;padding:8px 0 4px">
+      <div style="width:80px;height:80px;border-radius:50%;background:var(--m1);color:var(--m8);display:grid;place-items:center"><i class="i f" style="font-size:44px">verified</i></div>
+      <div class="h2" style="margin-top:8px">You're verified</div>
+      <div class="b16 mu">You can post jobs now.</div>
+    </div>
+    <div class="card col" style="gap:12px">
+      <div class="r"><i class="i mu">id_card</i><div class="g1 t16">ID card</div><span class="st good"><i class="i">check</i>Verified</span></div>
+      <div class="hr"></div>
+      <div class="r"><i class="i mu">face</i><div class="g1 t16">Selfie</div><span class="st good"><i class="i">check</i>Verified</span></div>
+    </div>
+    <div class="step" style="margin-top:4px"><span class="t16">Optional</span></div>
+    <div class="card r"><div class="tile tm"><i class="i">domain_verification</i></div><div class="g1"><div class="t16">SSM verified badge</div><div class="s14 mu">Show students you are a registered business.</div></div><i class="i mu">chevron_right</i></div>
+  </div>
+  <div class="dock"><div class="btn pri">Post a job</div><div class="btn ter">Go to home</div></div>
+</div>
+
+<!-- 10 poster home, empty -->
+<div class="ph" id="s10">
+  <div style="padding:22px 24px 0" class="r"><div class="g1"><h1>Hi, Farah</h1><div class="s14" style="margin-top:2px">Kopi Corner</div></div><span class="st good"><i class="i f">verified</i>Verified</span></div>
+  <div class="sheet" style="top:108px">
+    <div class="card col" style="padding:24px;gap:16px;align-items:stretch">
+      <div class="tile tm" style="width:64px;height:64px"><i class="i" style="font-size:30px">work</i></div>
+      <div><div class="h2">Post your first job</div><div class="s14 mu" style="margin-top:4px">Verified students can apply as soon as it is posted. It takes three short steps.</div></div>
+      <div class="col" style="gap:10px">
+        <div class="r s14" style="gap:12px"><span class="num">1</span>Describe the job</div>
+        <div class="r s14" style="gap:12px"><span class="num">2</span>Set the date, time and place</div>
+        <div class="r s14" style="gap:12px"><span class="num">3</span>Set the pay and review</div>
+      </div>
+      <div class="btn pri" style="margin-top:4px"><i class="i">add</i>Post a job</div>
+    </div>
+    <div class="r s14 mu" style="gap:10px;padding:0 4px"><i class="i">lock</i>You pay only when you accept a worker.</div>
+  </div>
+  <div class="nav"><div class="act"><i class="i f">home</i>Home</div><div class="plus"><i class="i">add</i></div><i class="i" style="padding:0 18px">person</i></div>
+</div>
+
+<!-- 11 post a job, basics -->
+<div class="ph plain" id="s11">
+  <div class="bar"><div class="ib"><i class="i">close</i></div><div class="mid"><span class="t16">Post a job</span><span class="cap mu">Step 1 of 3</span></div><div class="sp"></div></div>
+  <div class="body"><div class="prog"><b class="on"></b><b></b><b></b></div><h1 style="margin-bottom:-4px">The basics</h1>
+    <div class="f"><label>Job title</label><div class="in">Weekend café crew</div></div>
+    <div class="f" style="gap:8px"><label>Category</label><div class="chips"><span class="chip on"><i class="i">local_cafe</i>Food and retail</span><span class="chip"><i class="i">celebration</i>Events</span><span class="chip"><i class="i">school</i>Tutoring</span><span class="chip"><i class="i">more_horiz</i>Other</span></div></div>
+    <div class="f" style="gap:8px"><label>Job length</label>
+      <div class="r" style="gap:12px;align-items:stretch">
+        <div class="card sel g1 col" style="gap:2px;border-radius:16px"><div class="kv"><span class="t16">Short-term</span><span class="tick" style="width:20px;height:20px"><i class="i" style="font-size:14px">check</i></span></div><span class="l13 mu" style="font-weight:400">One day</span></div>
+        <div class="card g1 col" style="gap:2px;border-radius:16px;background:transparent;border:1px solid var(--ink3)"><div class="kv"><span class="t16 mu">Long-term</span></div><span class="l13 mu" style="font-weight:400">One semester</span><span class="st wait" style="align-self:flex-start;margin-top:6px">Coming soon</span></div>
+      </div>
+    </div>
+    <div class="f"><label>Description</label><div class="in" style="height:104px;align-items:flex-start;padding:14px 16px;flex-direction:column;gap:0"><span class="g1">Weekend breakfast rush, training included.</span><span class="cap mu" style="align-self:flex-end">42/1000</span></div></div>
+  </div>
+  <div class="dock line"><div class="btn pri">Next: when and where</div></div>
+</div>
+
+<!-- 12 post a job, address search -->
+<div class="ph plain" id="s12">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"><span class="t16">Post a job</span><span class="cap mu">Step 2 of 3</span></div><div class="sp"></div></div>
+  <div class="body" style="gap:14px"><div class="prog"><b class="on"></b><b class="on"></b><b></b></div><h1 style="margin-bottom:-2px">When and where</h1>
+    <div class="f"><label>Date</label><div class="in"><i class="i">calendar_today</i>Wed, 18 Nov 2026</div></div>
+    <div class="r" style="gap:12px"><div class="f g1"><label>Start</label><div class="in"><i class="i">schedule</i>8:00am</div></div><div class="f g1"><label>End</label><div class="in"><i class="i">schedule</i>2:00pm</div></div></div>
+    <div class="l13 mu" style="margin-top:-6px">6-hour shift</div>
+    <div class="f"><label>Location</label><div class="in focus" style="padding-right:8px"><i class="i">search</i><span class="g1">Sunway University</span><span style="width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--hd);display:grid;place-items:center"><i class="i" style="color:var(--hd)">arrow_forward</i></span></div></div>
+    <div class="card col" style="gap:12px;margin-top:-4px">
+      <div class="r" style="gap:12px;align-items:flex-start"><i class="i" style="color:var(--b6)">location_on</i><div class="g1"><div class="t16">Sunway University</div><div class="s14 mu">5, Jalan Universiti, PJS 11, Sunway City, Petaling Jaya, Selangor, 47500</div></div></div>
+      <div class="hr"></div>
+      <div class="r" style="gap:12px"><i class="i mu">home_pin</i><div class="g1 s14" style="font-weight:500">Use my saved address</div><i class="i mu">chevron_right</i></div>
+    </div>
+    <div class="cap mu" style="font-weight:500;margin-top:-6px">Search results © OpenStreetMap contributors</div>
+  </div>
+  <div class="dock line"><div class="btn dis">Next: pay and review</div></div>
+</div>
+
+<!-- 13 post a job, when and where -->
+<div class="ph plain" id="s13">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"><span class="t16">Post a job</span><span class="cap mu">Step 2 of 3</span></div><div class="sp"></div></div>
+  <div class="body" style="gap:14px"><div class="prog"><b class="on"></b><b class="on"></b><b></b></div><h1 style="margin-bottom:-2px">When and where</h1>
+    <div class="f"><label>Date</label><div class="in"><i class="i">calendar_today</i>Wed, 18 Nov 2026</div></div>
+    <div class="r" style="gap:12px"><div class="f g1"><label>Start</label><div class="in"><i class="i">schedule</i>8:00am</div></div><div class="f g1"><label>End</label><div class="in"><i class="i">schedule</i>2:00pm</div></div></div>
+    <div class="l13 mu" style="margin-top:-6px">6-hour shift</div>
+    <div class="f"><label>Location</label>
+      <div class="card r" style="align-items:flex-start;gap:12px"><div class="tile tm" style="width:44px;height:44px;border-radius:16px"><i class="i f">location_on</i></div><div class="g1"><div class="t16">Sunway University</div><div class="s14 mu">5, Jalan Universiti, PJS 11, Petaling Jaya</div></div><span class="lnk">Change</span></div>
+    </div>
+    <div class="f"><label>Students needed</label>
+      <div class="card r"><div class="g1"><div class="t16">4 spots</div><div class="l13 mu" style="font-weight:400">Up to 10 per job</div></div><div class="ib" style="background:var(--hd)"><i class="i">remove</i></div><div class="ib" style="background:var(--ink);color:var(--hd)"><i class="i">add</i></div></div>
+    </div>
+  </div>
+  <div class="dock line"><div class="btn pri">Next: pay and review</div></div>
+</div>
+
+<!-- 14 post a job, pay and review -->
+<div class="ph plain" id="s14">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"><span class="t16">Post a job</span><span class="cap mu">Step 3 of 3</span></div><div class="sp"></div></div>
+  <div class="body" style="gap:14px"><div class="prog"><b class="on"></b><b class="on"></b><b class="on"></b></div><h1 style="margin-bottom:-2px">Pay and review</h1>
+    <div class="r" style="gap:12px"><div class="f" style="flex:1.4"><label>Pay rate</label><div class="in"><span class="mu">RM</span><span class="g1">16.00</span><span class="mu s14">per hour</span></div></div><div class="f g1"><label>Paid hours</label><div class="in"><span class="g1">6</span><span class="mu s14">hrs</span></div></div></div>
+    <div class="card col" style="gap:10px">
+      <div class="kv"><span class="s14">Worker receives<br><span class="l13 mu" style="font-weight:400">RM16.00 × 6 hours</span></span><span class="t16">RM96.00</span></div>
+      <div class="kv"><span class="s14">Platform fee (10%)</span><span class="t16">RM9.60</span></div>
+      <div style="border-top:1.5px dashed var(--ink3)"></div>
+      <div class="kv"><span class="t16">You pay per worker</span><span class="h2">RM105.60</span></div>
+      <div class="l13 mu" style="font-weight:400">Up to RM422.40 if all 4 spots are filled.</div>
+    </div>
+    <div class="info"><i class="i">shield_lock</i><div class="s14">You pay when you accept a worker. GigConnect holds it until you approve the work.</div></div>
+    <div class="f" style="gap:8px"><label>Requirements</label><div class="chips"><span class="chip on"><i class="i">lock</i>Student ID verified</span><span class="chip add"><i class="i">add</i>Add a requirement</span></div></div>
+    <div class="cap">Simulated payment (prototype)</div>
+  </div>
+  <div class="dock line"><div class="btn pri">Post job</div></div>
+</div>
+
+<!-- 15 poster home, job posted -->
+<div class="ph" id="s15">
+  <div style="padding:22px 24px 0" class="r"><div class="g1"><h1>Hi, Farah</h1><div class="s14" style="margin-top:2px">Kopi Corner</div></div><span class="st good"><i class="i f">verified</i>Verified</span></div>
+  <div style="margin:18px 24px 0;background:var(--ink);color:var(--hd);border-radius:28px;padding:16px 8px;display:flex">
+    <div class="g1" style="text-align:center"><div class="h2" style="font-size:28px;line-height:34px">1</div><div class="l13" style="color:var(--ink3)">Open jobs</div></div>
+    <div style="width:1px;background:var(--ink7)"></div>
+    <div class="g1" style="text-align:center"><div class="h2" style="font-size:28px;line-height:34px">4</div><div class="l13" style="color:var(--ink3)">Spots to fill</div></div>
+    <div style="width:1px;background:var(--ink7)"></div>
+    <div class="g1" style="text-align:center"><div class="h2" style="font-size:28px;line-height:34px">0</div><div class="l13" style="color:var(--ink3)">Drafts</div></div>
+  </div>
+  <div class="sheet" style="top:210px">
+    <div class="r" style="background:var(--m1);border-radius:24px;padding:12px 16px;gap:12px"><i class="i f ok">check_circle</i><div class="g1"><div class="t16">Your job is posted</div><div class="l13 ok" style="font-weight:400">Verified students can apply now.</div></div><i class="i ok" style="font-size:20px">close</i></div>
+    <div class="col" style="gap:12px"><div class="h2">Your jobs</div><div class="chips"><span class="chip on">Open · 1</span><span class="chip">Drafts · 0</span><span class="chip">Closed · 0</span></div></div>
+    <div class="card col" style="gap:12px">
+      <div class="r"><div class="tile tm"><i class="i">local_cafe</i></div><div class="g1"><div class="t18">Weekend café crew</div><div class="s14 mu">Sunway University</div></div><i class="i mu">chevron_right</i></div>
+      <div class="r s14" style="gap:8px"><i class="i mu" style="font-size:18px">calendar_today</i>Wed 18 Nov · 8:00am–2:00pm</div>
+      <div class="hr"></div>
+      <div class="r" style="gap:8px"><span class="st open">Open</span><span class="st mut"><i class="i">group</i>4 spots</span><span class="g1"></span><span class="price">RM16.00<span class="l13 mu">/hr</span></span></div>
+    </div>
+  </div>
+  <div class="nav"><div class="act"><i class="i f">home</i>Home</div><div class="plus"><i class="i">add</i></div><i class="i" style="padding:0 18px">person</i></div>
+</div>
+
+<!-- 16 job page -->
+<div class="ph plain" id="s16">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"></div><div class="ib"><i class="i">more_horiz</i></div></div>
+  <div class="body" style="gap:14px"><div class="col" style="gap:8px"><div class="r" style="gap:8px"><span class="st open">Open</span><span class="s14" style="font-weight:500">Food and retail</span></div><h1>Weekend café crew</h1></div>
+    <div class="s14">Weekend breakfast rush, training included.</div>
+    <div class="card col" style="gap:12px">
+      <div class="r" style="gap:12px"><div class="tile th" style="width:44px;height:44px;border-radius:16px"><i class="i">calendar_today</i></div><div class="g1"><div class="t16">Wed 18 Nov 2026</div><div class="s14 mu">8:00am – 2:00pm · 6 hours</div></div></div>
+      <div class="r" style="gap:12px"><div class="tile th" style="width:44px;height:44px;border-radius:16px"><i class="i">location_on</i></div><div class="g1"><div class="t16">Sunway University</div><div class="s14 mu">5, Jalan Universiti, PJS 11, Petaling Jaya</div></div></div>
+      <div class="r" style="gap:12px"><div class="tile th" style="width:44px;height:44px;border-radius:16px"><i class="i">group</i></div><div class="g1"><div class="t16">4 spots</div><div class="s14 mu">Student ID verified</div></div></div>
+    </div>
+    <div style="background:var(--ink);color:var(--hd);border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;gap:8px">
+      <div class="l13" style="color:var(--ink3)">You pay per worker</div>
+      <div style="font-size:38px;line-height:44px;font-weight:700;letter-spacing:-.5px">RM105.60</div>
+      <div style="height:1px;background:var(--ink7)"></div>
+      <div class="kv s14"><span style="color:var(--ink3)">Worker receives · RM16.00 × 6 hrs</span><span style="font-weight:600">RM96.00</span></div>
+      <div class="kv s14"><span style="color:var(--ink3)">Platform fee (10%)</span><span style="font-weight:600">RM9.60</span></div>
+      <div class="cap" style="color:var(--ink3);margin-top:2px">Simulated payment (prototype)</div>
+    </div>
+  </div>
+  <div class="dock line" style="flex-direction:row;gap:12px"><div class="btn ter bad" style="flex:1">Cancel job</div><div class="btn pri" style="flex:1.4"><i class="i">edit</i>Edit job</div></div>
+</div>
+
+<!-- 17 poster profile -->
+<div class="ph" id="s17">
+  <div style="padding:22px 24px 0" class="r"><div class="av">KC</div><div class="g1"><div class="h2">Kopi Corner</div><div class="s14">Farah Lim</div><div class="r" style="gap:6px;margin-top:6px"><span class="st good"><i class="i f">verified</i>Verified</span></div></div><div class="ib" style="align-self:flex-start"><i class="i">edit</i></div></div>
+  <div class="sheet" style="top:136px">
+    <div class="card col" style="gap:10px">
+      <div style="display:flex">
+        <div class="g1 col" style="align-items:center;gap:2px"><div class="r" style="gap:4px"><i class="i mu" style="font-size:18px">star</i><span class="t18">–</span></div><div class="l13 mu">Rating</div></div>
+        <div style="width:1px;background:var(--m1)"></div>
+        <div class="g1 col" style="align-items:center;gap:2px"><div class="r" style="gap:4px"><i class="i mu" style="font-size:18px">work</i><span class="t18">1</span></div><div class="l13 mu">Jobs posted</div></div>
+        <div style="width:1px;background:var(--m1)"></div>
+        <div class="g1 col" style="align-items:center;gap:2px"><div class="r" style="gap:4px"><i class="i mu" style="font-size:18px">schedule</i><span class="t18">–</span></div><div class="l13 mu">Paid on time</div></div>
+      </div>
+      <div class="hr"></div>
+      <div class="l13 mu" style="font-weight:400;text-align:center">Your rating appears after your first finished job.</div>
+    </div>
+    <div class="col" style="gap:8px"><div class="kv"><span class="t18">About</span><span class="lnk">Add</span></div><div class="s14 mu">Tell students what your business does and what a shift is like.</div></div>
+    <div class="card col" style="gap:14px">
+      <div class="r"><div class="tile tm" style="width:44px;height:44px;border-radius:16px"><i class="i">verified_user</i></div><div class="g1"><div class="t16">Verification</div><div class="s14 mu">Identity</div></div><span class="st good"><i class="i">check</i>Verified</span><i class="i mu">chevron_right</i></div>
+      <div class="hr"></div>
+      <div class="r"><div class="tile tm" style="width:44px;height:44px;border-radius:16px"><i class="i">domain_verification</i></div><div class="g1"><div class="t16">SSM verified badge</div><div class="s14 mu">Optional</div></div><span class="lnk">Add</span><i class="i mu">chevron_right</i></div>
+      <div class="hr"></div>
+      <div class="r"><div class="tile th" style="width:44px;height:44px;border-radius:16px"><i class="i">edit</i></div><div class="g1"><div class="t16">Edit profile</div><div class="s14 mu">Photo and business details</div></div><i class="i mu">chevron_right</i></div>
+    </div>
+    <div class="tb" style="gap:8px"><i class="i" style="font-size:20px">logout</i>Log out</div>
+  </div>
+  <div class="nav"><i class="i" style="padding:0 18px">home</i><div class="plus"><i class="i">add</i></div><div class="act"><i class="i f">person</i>Me</div></div>
+</div>
+
+<!-- 19 log in -->
+<div class="ph plain" id="s19">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"></div><div class="sp"></div></div>
+  <div class="body"><h1 style="margin-bottom:-8px">Log in</h1>
+    <div class="b16 mu">Welcome back. Log in to continue.</div>
+    <div class="f"><label>Email</label><div class="in"><i class="i">mail</i>farah@example.my</div></div>
+    <div class="f"><label>Password</label><div class="in focus"><i class="i">lock</i><span class="g1 ph8">Your password</span><i class="i">visibility</i></div></div>
+    <div class="btn pri" style="margin-top:8px">Log in</div>
+    <div class="tb lnk">Forgot password?</div>
+  </div>
+  <div class="dock" style="align-items:center;gap:14px"><img src="../../branding/logo/gigconnect-lockup-color.svg" style="height:20px"><div class="tb">New here?&nbsp;<span class="lnk">Create an account</span></div></div>
+</div>
+
+<!-- 20 student home -->
+<div class="ph" id="s20">
+  <div style="padding:22px 24px 0" class="r"><div class="g1"><h1>Hi, Aisyah</h1><div class="s14" style="margin-top:2px">Taylor's University</div></div><span class="st wait"><i class="i">schedule</i>Not verified</span></div>
+  <div class="sheet" style="top:108px">
+    <div class="col" style="gap:8px"><div class="step"><span class="h2">Get ready to apply</span><span class="cap mu">1 of 3 done</span></div><div class="prog"><b class="on"></b><b></b><b></b></div></div>
+    <div class="card col" style="gap:14px">
+      <div class="r"><div class="tick" style="width:28px;height:28px"><i class="i">check</i></div><div class="g1"><div class="t16 mu">Create your account</div></div><span class="st good">Done</span></div>
+      <div class="hr"></div>
+      <div class="r"><span class="num" style="background:var(--ink);color:var(--hd)">2</span><div class="g1"><div class="t16">Verify your student status</div><div class="s14 mu">Student ID card and a selfie</div></div></div>
+      <div class="btn pri" style="height:48px">Verify now</div>
+      <div class="hr"></div>
+      <div class="r"><span class="num">3</span><div class="g1"><div class="t16">Build your profile</div><div class="s14 mu">Add skills, or let the AI helper draft it</div></div><i class="i mu">chevron_right</i></div>
+    </div>
+    <div class="h2" style="margin-top:4px">Jobs for you</div>
+    <div class="col" style="border:1.5px dashed var(--ink3);border-radius:24px;padding:20px;gap:6px;align-items:center;text-align:center"><i class="i mu" style="font-size:28px">work</i><div class="t16">Jobs will show here</div><div class="s14 mu">Get verified first, then you can browse and apply.</div></div>
+  </div>
+  <div class="nav"><div class="act"><i class="i f">home</i>Home</div><i class="i" style="padding:0 18px">person</i></div>
+</div>
+
+<!-- 21 verify student status -->
+<div class="ph plain" id="s21">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"><span class="cap mu">Step 2 of 3</span></div><div class="sp"></div></div>
+  <div class="body"><div class="prog"><b class="on"></b><b class="on"></b><b></b></div><h1 style="margin-bottom:-8px">Verify your student status</h1>
+    <div class="s14 mu">We check this before you can apply. Your ID photos are deleted 30 days after the check.</div>
+    <div class="step"><span class="t16">Required</span><span class="cap mu">0 of 2 added</span></div>
+    <div class="col" style="gap:12px">
+      <div class="card r"><div class="tile tb1"><i class="i">badge</i></div><div class="g1"><div class="t16">Student ID card</div><div class="s14 mu">Front of your card</div></div><div class="btn sec sm"><i class="i" style="font-size:18px">photo_camera</i>Add</div></div>
+      <div class="card r"><div class="tile tb1"><i class="i">face</i></div><div class="g1"><div class="t16">Selfie</div><div class="s14 mu">No hat or sunglasses</div></div><div class="btn sec sm"><i class="i" style="font-size:18px">photo_camera</i>Add</div></div>
+    </div>
+  </div>
+  <div class="dock line" style="gap:12px">
+    <div class="r" style="gap:12px;align-items:flex-start"><div class="cb"></div><div class="s14">I agree that GigConnect compares my selfie with the photo on my ID to verify me.</div></div>
+    <div class="btn dis">Submit for verification</div>
+  </div>
+</div>
+
+<!-- 22 international status -->
+<div class="ph plain" id="s22">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"><span class="t16">Your status</span></div><div class="sp"></div></div>
+  <div class="body">
+    <div class="r" style="align-items:flex-start"><div class="tile ta"><i class="i">hourglass_top</i></div><div class="g1"><h1 style="margin-top:-4px">In review</h1><div class="s14 mu" style="margin-top:2px">We are waiting for your university. You do not need to do anything.</div></div></div>
+    <div class="card col" style="gap:0">
+      <div class="r" style="align-items:stretch;gap:14px"><div class="col" style="align-items:center"><div class="tick" style="width:28px;height:28px"><i class="i">check</i></div><div style="flex:1;width:2px;background:var(--m6)"></div></div><div class="g1 kv" style="padding-bottom:18px"><span class="t16">Documents uploaded</span><span class="st good">Done</span></div></div>
+      <div class="r" style="align-items:stretch;gap:14px"><div class="col" style="align-items:center"><div class="tick" style="width:28px;height:28px"><i class="i">check</i></div><div style="flex:1;width:2px;background:var(--m2)"></div></div><div class="g1 kv" style="padding-bottom:18px"><span class="t16">University verification</span><span class="st good">Done</span></div></div>
+      <div class="r" style="align-items:stretch;gap:14px"><div class="col" style="align-items:center"><div style="width:28px;height:28px;border-radius:50%;background:var(--a1);color:var(--a7);display:grid;place-items:center;flex:none"><i class="i" style="font-size:18px">schedule</i></div><div style="flex:1;width:2px;background:var(--m1)"></div></div><div class="g1 col" style="padding-bottom:18px;gap:6px"><div class="kv"><span class="t16">Compliance review</span><span class="st wait">In review</span></div><div class="s14 mu">We emailed the international office at Taylor's University. They have up to 14 days to confirm you can take part-time work.</div></div></div>
+      <div class="r" style="align-items:stretch;gap:14px"><div class="col" style="align-items:center"><div style="width:28px;height:28px;border-radius:50%;border:2px solid var(--ink3);flex:none"></div></div><div class="g1 kv"><span class="t16 mu">Approval</span><span class="st mut">Pending</span></div></div>
+    </div>
+    <div class="t16" style="margin-top:4px">While you wait</div>
+    <div class="card r"><div class="tile tm"><i class="i">auto_awesome</i></div><div class="g1"><div class="t16">Build your profile</div><div class="s14 mu">Add your skills so you are ready to apply</div></div><i class="i mu">chevron_right</i></div>
+  </div>
+  <div class="dock"><div class="btn pri">Go to home</div></div>
+</div>
+
+<!-- 23 international office -->
+<div class="ph plain" id="s23">
+  <div class="r" style="padding:24px 24px 0;justify-content:space-between"><img src="../../branding/logo/gigconnect-lockup-color.svg" style="height:22px"><span class="st mut" style="background:#fff"><i class="i">lock</i>One-time link</span></div>
+  <div style="padding:28px 24px 0;display:flex;flex-direction:column;gap:16px">
+    <div><div class="cap mu">For the international office, Taylor's University</div><h1 style="margin-top:6px">Can this student take part-time work?</h1></div>
+    <div class="card col" style="gap:12px">
+      <div class="r"><div class="av" style="width:52px;height:52px;font-size:18px">WC</div><div class="g1"><div class="t18">Wei Chen</div><div class="s14 mu">International student</div></div></div>
+      <div class="hr"></div>
+      <div class="r s14" style="gap:12px"><i class="i mu">school</i>Taylor's University</div>
+      <div class="r s14" style="gap:12px"><i class="i mu">mail</i><span style="word-break:break-all">intl.student@example.edu.my</span></div>
+    </div>
+    <div class="s14 mu">GigConnect is a platform where university students in Malaysia find part-time jobs. This student cannot apply for jobs until your office confirms.</div>
+  </div>
+  <div class="dock" style="gap:10px">
+    <div class="btn pri"><i class="i">check</i>Yes, confirm</div>
+    <div class="btn ter"><i class="i">close</i>No, cannot confirm</div>
+    <div class="cap mu" style="text-align:center;font-weight:500;margin-top:4px">You can answer once. The link stops working after 14 days.</div>
+  </div>
+</div>
+
+<!-- 24 AI chat -->
+<div class="ph plain" id="s24">
+  <div class="bar"><div class="ib"><i class="i">arrow_back</i></div><div class="mid"><span class="t16">Profile helper</span><span class="cap mu">AI assistant</span></div><div class="sp"></div></div>
+  <div class="body" style="gap:10px;padding-top:4px">
+    <div class="cap mu" style="text-align:center;font-weight:500">Your answers go to an AI service outside Malaysia. Leave out private details.</div>
+    <div class="bub me">I study design at Taylor's.</div>
+    <div class="r" style="gap:8px;align-items:flex-end"><div class="num"><i class="i f" style="font-size:16px">auto_awesome</i></div><div class="bub ai">What kind of work have you done before, or would you like to try?</div></div>
+    <div class="bub me">I worked as a barista and I use Canva for posters.</div>
+    <div class="r" style="gap:8px;align-items:flex-end"><div class="num"><i class="i f" style="font-size:16px">auto_awesome</i></div><div class="bub ai">Here is a suggestion. Use it, or tell me what to change.</div></div>
+    <div class="card col" style="gap:10px;border:2px solid var(--ink);padding:14px;margin-top:4px">
+      <div class="r" style="gap:8px"><i class="i f ok">auto_awesome</i><span class="t16 g1">Suggested profile</span><span class="cap mu">Not saved yet</span></div>
+      <div class="chips"><span class="chip" style="background:var(--hd)">Barista</span><span class="chip" style="background:var(--hd)">Canva</span></div>
+      <div class="s14">I study design at Taylor's. I worked as a barista and I use Canva for posters.</div>
+      <div class="btn pri" style="height:48px">Use this profile</div>
+      <div class="l13 mu" style="font-weight:400;text-align:center">Replaces your current skills and About me.</div>
+    </div>
+  </div>
+  <div class="dock line" style="gap:10px;padding-top:10px">
+    <div class="r" style="gap:8px"><span class="chip" style="height:36px;padding:0 14px">Add more skills</span><span class="chip" style="height:36px;padding:0 14px">Shorter</span><span class="chip" style="height:36px;padding:0 14px">Friendlier</span></div>
+    <div class="r" style="gap:8px"><div class="in g1" style="border-radius:999px"><span class="ph8">Type your answer</span></div><div class="ib" style="width:56px;height:56px;background:var(--m5)"><i class="i">arrow_upward</i></div></div>
+  </div>
+</div>
+
+<!-- 25 student profile -->
+<div class="ph" id="s25">
+  <div style="padding:22px 24px 0" class="r"><div class="av">AR</div><div class="g1"><div class="h2">Aisyah Rahman</div><div class="s14">Taylor's University</div><div class="r" style="gap:6px;margin-top:6px"><span class="st wait"><i class="i">schedule</i>Not verified</span></div></div><div class="ib" style="align-self:flex-start"><i class="i">edit</i></div></div>
+  <div class="sheet" style="top:136px;gap:14px;padding-top:20px">
+    <div class="r" style="background:var(--a1);border-radius:24px;padding:14px 16px;gap:12px"><i class="i am">verified_user</i><div class="g1"><div class="t16">Verify to apply</div><div class="l13 am" style="font-weight:400">Student ID card and a selfie</div></div><div class="btn sec sm">Verify</div></div>
+    <div class="col" style="gap:8px"><div class="kv"><span class="t18">Skills</span><span class="lnk">Edit</span></div><div class="chips"><span class="chip">Barista</span><span class="chip">Canva</span><span class="chip add"><i class="i">add</i>Add</span></div></div>
+    <div class="col" style="gap:6px"><div class="t18">About me</div><div class="s14">I study design at Taylor's. I worked as a barista and I use Canva for posters.</div></div>
+    <div class="card" style="display:flex;padding:14px 16px">
+      <div class="g1 col" style="align-items:center;gap:2px"><span class="t18">–</span><div class="l13 mu">Rating</div></div>
+      <div style="width:1px;background:var(--m1)"></div>
+      <div class="g1 col" style="align-items:center;gap:2px"><span class="t18">0</span><div class="l13 mu">Gigs done</div></div>
+      <div style="width:1px;background:var(--m1)"></div>
+      <div class="g1 col" style="align-items:center;gap:2px"><span class="t18">–</span><div class="l13 mu">On time</div></div>
+    </div>
+    <div class="card col" style="gap:14px">
+      <div class="r"><div class="tile ti" style="width:44px;height:44px;border-radius:16px"><i class="i f">auto_awesome</i></div><div class="g1"><div class="t16">Build my profile with AI</div><div class="s14 mu">Answer a few questions</div></div><i class="i mu">chevron_right</i></div>
+      <div class="hr"></div>
+      <div class="r"><div class="tile th" style="width:44px;height:44px;border-radius:16px"><i class="i">logout</i></div><div class="g1"><div class="t16">Log out</div></div><i class="i mu">chevron_right</i></div>
+    </div>
+  </div>
+  <div class="nav"><i class="i" style="padding:0 18px">home</i><div class="act"><i class="i f">person</i>Me</div></div>
+</div>
+
+<!-- 26 edit profile -->
+<div class="ph plain" id="s26">
+  <div class="bar"><div class="ib"><i class="i">close</i></div><div class="mid"><span class="t16">Edit profile</span></div><div class="sp"></div></div>
+  <div class="body" style="gap:14px">
+    <div class="r"><div class="av">AR</div><div class="g1"><span class="lnk">Add a photo</span><div class="l13 mu" style="font-weight:400">JPEG or PNG, up to 5 MB</div></div></div>
+    <div class="f"><label>Full name</label><div class="in">Aisyah Rahman</div></div>
+    <div class="f"><label>Phone</label><div class="in"><span class="mu">+60</span><span style="width:1px;height:24px;background:var(--ink3)"></span>12 345 6789</div></div>
+    <div class="col" style="gap:10px">
+      <div class="kv"><span class="t18">Skills</span><span class="st good">2 of 10 chosen</span></div>
+      <div class="chips"><span class="chip on"><i class="i">check</i>Barista</span><span class="chip on"><i class="i">check</i>Canva</span></div>
+      <div class="l13 mu">Food and retail</div>
+      <div class="chips"><span class="chip">Customer service</span><span class="chip">Cashier</span><span class="chip">Food preparation</span><span class="chip">Waiting tables</span><span class="chip">Retail sales</span><span class="chip">Stock and inventory</span></div>
+      <div class="l13 mu">Events</div>
+      <div class="chips"><span class="chip">Event crew</span><span class="chip">Ushering</span><span class="chip">Promoter</span><span class="chip">Photography</span></div>
+      <div class="l13 mu">Tutoring and languages</div>
+      <div class="chips"><span class="chip">Tutoring: Maths</span><span class="chip">Tutoring: Science</span></div>
+    </div>
+  </div>
+  <div class="dock line"><div class="btn pri">Save changes</div></div>
+</div>
+
+</div></body></html>

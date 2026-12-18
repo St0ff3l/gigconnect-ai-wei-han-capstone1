@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The jobs only read the code, so the workflow token gets read access and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API (NestJS)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    services:
+      db:
+        # CI runners are amd64, so the official image works here (local dev uses a multi-arch build).
+        image: postgis/postgis:16-3.5
+        env:
+          POSTGRES_USER: gigconnect
+          POSTGRES_PASSWORD: gigconnect
+          POSTGRES_DB: gigconnect
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U gigconnect -d gigconnect"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://gigconnect:gigconnect@localhost:5432/gigconnect
+      REDIS_URL: redis://localhost:6379
+      JWT_ACCESS_SECRET: ci-access-secret
+      JWT_REFRESH_SECRET: ci-refresh-secret
+      POLICY_VERSION: ci
+      SMTP_HOST: localhost
+      SMTP_PORT: "1025"
+      MAIL_FROM: GigConnect <no-reply@gigconnect.local>
+      S3_ENDPOINT: http://localhost:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: gigconnect-private
+      S3_ACCESS_KEY_ID: gigconnect
+      S3_SECRET_ACCESS_KEY: gigconnect-ci-secret
+      S3_FORCE_PATH_STYLE: "true"
+      APP_WEB_URL: http://localhost:8080
+      EKYC_PROVIDER: mock
+      SSM_PROVIDER: mock
+      PROFILE_ASSISTANT: mock
+      MAPS_PROVIDER: mock
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: api/package.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: api/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - name: The committed OpenAPI contract matches the code
+        run: pnpm openapi && git diff --exit-code openapi.json
+      - run: pnpm db:deploy
+      - run: pnpm db:seed
+      - name: Start the private bucket (MinIO, ADR-08)
+        # Not a service container: those cannot be given the "server /data" command.
+        run: |
+          docker run -d --name storage -p 9000:9000 \
+            -e MINIO_ROOT_USER="$S3_ACCESS_KEY_ID" -e MINIO_ROOT_PASSWORD="$S3_SECRET_ACCESS_KEY" \
+            cgr.dev/chainguard/minio:latest server /data
+          for attempt in $(seq 1 15); do
+            docker run --rm --network host \
+              -e MC_HOST_local="http://$S3_ACCESS_KEY_ID:$S3_SECRET_ACCESS_KEY@localhost:9000" \
+              cgr.dev/chainguard/minio-client:latest mb --ignore-existing "local/$S3_BUCKET" && exit 0
+            sleep 2
+          done
+          exit 1
+      - run: pnpm test:e2e
+
+  app:
+    name: App (Flutter)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.2
+          cache: true
+      - run: flutter pub get
+      - name: Brand tokens are generated from branding/tokens.json
+        run: dart run tool/gen_tokens.dart --check
+      - name: The API client is generated from api/openapi.json
+        run: dart run swagger_parser --check
+      - run: dart format --output=none --set-exit-if-changed lib test tool
+      - run: flutter analyze
+      - run: flutter test

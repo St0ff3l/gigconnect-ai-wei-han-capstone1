@@ -1,0 +1,115 @@
+// M2 Verification (register §3). DRAFT for review against the ERD in Abdullah's
+// Chapter 4 (leader decision D14, 16 Nov 2026); names follow the register.
+
+enum VerificationType {
+  STUDENT_ID
+  IDENTITY
+  SSM
+  INTL_COMPLIANCE
+
+  @@schema("verification")
+}
+
+/// Register §5.
+enum VerificationStatus {
+  PENDING
+  IN_REVIEW
+  APPROVED
+  REJECTED
+  EXPIRED
+
+  @@schema("verification")
+}
+
+/// Who an open case is waiting for.
+enum VerificationReviewer {
+  PROVIDER
+  UNIVERSITY
+  ADMIN
+
+  @@schema("verification")
+}
+
+enum DocumentKind {
+  STUDENT_ID_CARD
+  ID_CARD
+  SELFIE
+  SSM_CERTIFICATE
+
+  @@schema("verification")
+}
+
+/// One verification attempt of one type for one user (register §4).
+model VerificationCase {
+  id                     String                     @id @default(uuid()) @db.Uuid
+  userId                 String                     @map("user_id") @db.Uuid
+  user                   User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type                   VerificationType
+  status                 VerificationStatus         @default(PENDING)
+  /// 1 for the user's first case of this type, then 2, 3, ...
+  attempt                Int
+  waitingOn              VerificationReviewer?      @map("waiting_on")
+  provider               String?
+  providerReference      String?                    @map("provider_reference")
+  /// [{ "check": "PHOTO_CLEAR", "result": "FAILED" }] (screen 31).
+  checks                 Json?
+  /// Shown to the user when the case is REJECTED.
+  reason                 String?
+  /// SSM cases only.
+  ssmNumber              String?                    @map("ssm_number")
+  humanReviewRequestedAt DateTime?                  @map("human_review_requested_at") @db.Timestamptz(6)
+  /// INTL_COMPLIANCE only: SHA-256 of the one-time link token (FR-05). The token is not stored.
+  linkTokenHash          String?                    @unique @map("link_token_hash")
+  linkExpiresAt          DateTime?                  @map("link_expires_at") @db.Timestamptz(6)
+  decidedAt              DateTime?                  @map("decided_at") @db.Timestamptz(6)
+  /// When an APPROVED case becomes EXPIRED. Null: no expiry.
+  validUntil             DateTime?                  @map("valid_until") @db.Timestamptz(6)
+  createdAt              DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime                   @updatedAt @map("updated_at") @db.Timestamptz(6)
+  documents              VerificationCaseDocument[]
+
+  @@unique([userId, type, attempt])
+  @@index([status, waitingOn])
+  @@map("verification_cases")
+  @@schema("verification")
+}
+
+/// An uploaded file in the private bucket (ADR-08). After BR-14 deletes the file, the row
+/// stays with its hash.
+model Document {
+  id           String                     @id @default(uuid()) @db.Uuid
+  userId       String                     @map("user_id") @db.Uuid
+  user         User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind         DocumentKind
+  storageKey   String                     @unique @map("storage_key")
+  contentType  String                     @map("content_type")
+  sizeBytes    Int                        @map("size_bytes")
+  /// The uploader's file name. Cleared when the file is deleted.
+  originalName String?                    @map("original_name")
+  /// Set when a submission confirms the file is in the bucket.
+  sha256       String?
+  /// When the file is removed from the bucket: 24 h after an upload that was never submitted,
+  /// or 30 days after the last decision that used it (BR-14).
+  deleteAfter  DateTime?                  @map("delete_after") @db.Timestamptz(6)
+  deletedAt    DateTime?                  @map("deleted_at") @db.Timestamptz(6)
+  createdAt    DateTime                   @default(now()) @map("created_at") @db.Timestamptz(6)
+  cases        VerificationCaseDocument[]
+
+  @@index([userId])
+  @@index([deleteAfter])
+  @@map("documents")
+  @@schema("verification")
+}
+
+/// Which files a case checked. A student's ID card is used by both the STUDENT_ID and the
+/// IDENTITY case, so this is many-to-many.
+model VerificationCaseDocument {
+  caseId     String           @map("case_id") @db.Uuid
+  case       VerificationCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  documentId String           @map("document_id") @db.Uuid
+  document   Document         @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@id([caseId, documentId])
+  @@map("verification_case_documents")
+  @@schema("verification")
+}

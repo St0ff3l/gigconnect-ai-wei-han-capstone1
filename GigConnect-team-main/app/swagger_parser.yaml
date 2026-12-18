@@ -1,0 +1,11 @@
+# Generates the API client from the API's OpenAPI contract (ADR-11, ADR-13).
+# Plain Dart, no build_runner step:   dart run swagger_parser
+# CI checks it is up to date with:    dart run swagger_parser --check
+swagger_parser:
+  schema_path: ../api/openapi.json
+  output_directory: lib/api/generated
+  generation:
+    root_api_class_name: GigConnectApi
+    http_client: dio
+    serializer: plain
+    unknown_enum_values: preserve

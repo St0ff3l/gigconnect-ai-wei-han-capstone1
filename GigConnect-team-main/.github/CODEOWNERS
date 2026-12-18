@@ -1,0 +1,12 @@
+# Code owners are requested for review on pull requests that touch these paths.
+# Review is only *required* if branch protection enables "Require review from
+# Code Owners", which needs GitHub Pro (or a paid organisation plan) for a
+# private repository. See README.md, "Enforcement".
+
+/architecture/ @alata-9
+/branding/     @alata-9
+/design/       @alata-9
+/api/          @rnl180
+/app/          @rnl180
+# The admin dashboard: built by Abdullah, reviewed by Ahmad (minutes 2026-11-18-web-build-and-admin-split, D2, proposed).
+/app/lib/features/admin/ @alata-9 @rnl180

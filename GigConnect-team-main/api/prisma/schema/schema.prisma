@@ -1,0 +1,18 @@
+// Generator and datasource. Models go in one file per module (identity.prisma,
+// jobs.prisma, ...), following the module and table names in
+// architecture/00-decision-register.md §3. A module's file holds only the
+// tables that module owns.
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../../src/generated/prisma"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [postgis]
+  // One PostgreSQL schema per module (C4 L2: "one schema per module"). Add a module's schema
+  // here when its first table arrives.
+  schemas    = ["public", "identity", "verification", "platform", "jobs"]
+}
